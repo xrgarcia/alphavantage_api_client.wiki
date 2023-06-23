@@ -12,7 +12,7 @@ Create a simple python wrapper around [alpha vantage api](https://www.alphavanta
 * [Obtain Stock Price](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#how-to-install)
 * [Obtain Accouting / Financial Statements](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#how-to-install)
 * [Debugging / Logging](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#debugging--logging)
-* [Retry / Cache](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#debugging--logging)
+* [Retry / Cache](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#retry-and-cache)
 
 # How to Install
 
