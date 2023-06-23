@@ -53,7 +53,7 @@ assert len(global_quote.data) > 0, "Data field is zero or not present"
 
 print(f"Response data {global_quote.json()}")
 ```
-## 2. Within a system environment variable
+## 3. Within a system environment variable
 #### On mac/linux based machines run the following command BUT use your own API KEY
 
 ```
@@ -79,7 +79,7 @@ assert len(global_quote.data) > 0, "Data field is zero or not present"
 
 print(f"Response data {global_quote.json()}")
 ```
-## 3. Within an ini file
+## 4. Within an ini file
 #### On mac/linux based machines run the following command BUT use your own API KEY
 
 ```
