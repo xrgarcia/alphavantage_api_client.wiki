@@ -1,0 +1,1 @@
+Simple python wrapper around alpha vantage api, provide consistency across end points, debug easily and get the most out of your free account!
