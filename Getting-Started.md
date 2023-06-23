@@ -1,13 +1,10 @@
 # Our Mission
 
-Simple python wrapper around [alpha vantage api](https://www.alphavantage.co/documentation/). This library normalizes responses so you have consistency across end points. We also provides direct access to each end point if that is needed. You can turn on debugging to log your responses so they are easily accessible.
+Create a simple python wrapper around [alpha vantage api](https://www.alphavantage.co/documentation/). Normalize responses so you have consistency across end points. Provide direct access to each end point so customers who already use the API can have the flexibility. Make it easy to debug, so users can track down issues quickly. 
 
 - You can find alpha vantage here: https://www.alphavantage.co/
 - See the alpha vantage api documentation: https://www.alphavantage.co/documentation/
 - Get your free api key here: https://www.alphavantage.co/support/#api-key
-
-**NOTE: Free API keys have a limit of 5 calls per min and max of 500 calls per day.  The client provides a simple cache
-and retry once option to get the most out of your free account.**
 
 
 # How to Install
