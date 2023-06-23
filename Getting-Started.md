@@ -108,6 +108,26 @@ print(f"Response data {global_quote.json()}")
 
 # Obtain Stock Price
 
+```
+from alphavantage_api_client import AlphavantageClient
+
+# see section above to specify api key
+#
+client = AlphavantageClient()
+event = {
+   "symbol": "ibm",
+   "interval": "5min"
+}
+global_quote = client.get_global_quote(event)
+assert global_quote.success, "Success field is missing or False"
+assert not global_quote.limit_reached, "Limit reached is true but not hitting API"
+assert global_quote.symbol == event["symbol"], "Symbol from results don't match event"
+assert "meta_data" not in global_quote, "Metadata should not be present since it's not in the api"
+assert len(global_quote.data) > 0, "Data field is zero or not present"
+
+print(f"Response data {global_quote.json()}")
+```
+
 # Obtain Accounting Reports / Financial Statements
 There are 4 different accounting reports:
 * **Cash Flow** - A cash flow statement is a financial statement that provides information about the cash inflows and outflows of a company during a specific period of time. It helps investors understand how a company generates and uses cash. 
