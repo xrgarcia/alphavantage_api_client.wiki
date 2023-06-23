@@ -108,5 +108,10 @@ print(f"Response data {global_quote.json()}")
 
 # Obtain Stock Price
 
-# Obtain Accounting Reports (Cash Flow, Balance Sheet, Income and Earnings Statements)
+# Obtain Accounting Reports 
+There are 4 different accounting reports:
+* Cash Flow
+* Balance Sheet
+* Income Statement - also known as a profit and loss statement or P&L statement, is a financial statement that provides an overview of a company's revenues, expenses, and net income or loss over a specific period of time. It is one of the key financial statements used by investors to assess a company's profitability and financial performance.
+* Earnings Statements
 
