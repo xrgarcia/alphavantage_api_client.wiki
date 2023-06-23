@@ -13,14 +13,10 @@ Create a simple python wrapper around [alpha vantage api](https://www.alphavanta
 pip install alphavantage_api_client
 ```
 
-# Object Model
-
-here
-
 
 # Specifying API Key
-There are 3 ways you include your API Key:
-1. Within each request
+There are a few ways you include your API Key:
+## 1. Within each request
 ```
 from alphavantage_api_client import AlphavantageClient
 
@@ -39,7 +35,7 @@ assert len(global_quote.data) > 0, "Data field is zero or not present"
 
 print(f"Response data {global_quote.json()}")
 ```
-2. Within the Client
+## 2. Within the Client
 ```
 from alphavantage_api_client import AlphavantageClient
 
@@ -57,7 +53,7 @@ assert len(global_quote.data) > 0, "Data field is zero or not present"
 
 print(f"Response data {global_quote.json()}")
 ```
-2. Within a system environment variable
+## 2. Within a system environment variable
 #### On mac/linux based machines run the following command BUT use your own API KEY
 
 ```
@@ -83,7 +79,7 @@ assert len(global_quote.data) > 0, "Data field is zero or not present"
 
 print(f"Response data {global_quote.json()}")
 ```
-3. Within an ini file
+## 3. Within an ini file
 #### On mac/linux based machines run the following command BUT use your own API KEY
 
 ```
