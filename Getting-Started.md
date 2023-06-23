@@ -59,6 +59,31 @@ print(f"Response data {global_quote.json()}")
 ```
 2. Within a system environment variable
 3. Within an ini file
+#### On mac/linux based machines run the following command BUT use your own API KEY
+
+```
+echo -e "[access]\napi_key=[your key here]" > ~/.alphavantage
+```
+
+#### Now try the below
+
+```
+from alphavantage_api_client import AlphavantageClient
+
+client = AlphavantageClient()
+event = {
+   "symbol": "ibm",
+   "interval": "5min"
+}
+global_quote = client.get_global_quote(event)
+assert global_quote.success, "Success field is missing or False"
+assert not global_quote.limit_reached, "Limit reached is true but not hitting API"
+assert global_quote.symbol == event["symbol"], "Symbol from results don't match event"
+assert "meta_data" not in global_quote, "Metadata should not be present since it's not in the api"
+assert len(global_quote.data) > 0, "Data field is zero or not present"
+
+print(f"Response data {global_quote.json()}")
+```
 
 # Obtain Stock Price
 
