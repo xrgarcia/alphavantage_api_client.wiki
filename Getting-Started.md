@@ -182,3 +182,19 @@ is as simple as adjusting your log levels.
    INFO:root:{"method": "get_data_from_alpha_vantage", "action": "response_from_alphavantage", "status_code": 200, "data": "{\n    \"Global Quote\": {\n        \"01. symbol\": \"TSLA\",\n        \"02. open\": \"712.4050\",\n        \"03. high\": \"738.2000\",\n        \"04. low\": \"708.2600\",\n        \"05. price\": \"737.1200\",\n        \"06. volume\": \"31923565\",\n        \"07. latest trading day\": \"2022-06-24\",\n        \"08. previous close\": \"705.2100\",\n        \"09. change\": \"31.9100\",\n        \"10. change percent\": \"4.5249%\"\n    }\n}"}
    INFO:root:{"method": "get_data_from_alpha_vantage", "action": "return_value", "data": {"success": true, "limit_reached": false, "status_code": 200, "Global Quote": {"01. symbol": "TSLA", "02. open": "712.4050", "03. high": "738.2000", "04. low": "708.2600", "05. price": "737.1200", "06. volume": "31923565", "07. latest trading day": "2022-06-24", "08. previous close": "705.2100", "09. change": "31.9100", "10. change percent": "4.5249%"}, "symbol": "tsla"}}
    ```
+
+# Retry and Cache
+
+A free account only allows so many calls per min.  You can configure the client to use a simple cache and retry
+if it detects your limit has been reached. This way you can get the most out of your free tier :-)
+```
+from alphavantage_api_client import AlphavantageClient
+
+client = AlphavantageClient().should_retry_once().use_simple_cache()
+event = {
+        "symbol": "tsla"
+}
+global_quote = client.get_global_quote(event)
+client.clear_cache() # clear cache
+
+```
