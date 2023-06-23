@@ -5,3 +5,4 @@
 * ## [ForEX](https://github.com/xrgarcia/alphavantage_api_client/wiki/Foreign-Exchange)
 * ## [Technical Indicators](https://github.com/xrgarcia/alphavantage_api_client/wiki/Technical-Indicators)
 * ## [Crypto](https://github.com/xrgarcia/alphavantage_api_client/wiki/Crypto)
+* ## [Commodities](https://github.com/xrgarcia/alphavantage_api_client/wiki/Commodities)
