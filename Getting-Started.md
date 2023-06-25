@@ -138,6 +138,14 @@ if __name__ == "__main__":
     sample_get_stock_price()
 
 ```
+returns the following output
+```
+{"success": true, "limit_reached": false, "status_code": 200, "error_message": null, "csv": null, "symbol": "TSLA", "data": {"01. symbol": "TSLA", "02. open": "259.2900", "03. high": "262.4500", "04. low": "252.8000", "05. price": "256.6000", "06. volume": "177460803", "07. latest trading day": "2023-06-23", "08. previous close": "264.6100", "09. change": "-8.0100", "10. change percent": "-3.0271%"}}
+stock price: $256.6000
+trade volume: 177460803
+low price: $252.8000
+
+```
 
 # Obtain Accounting Reports / Financial Statements
 There are 4 different accounting reports:
