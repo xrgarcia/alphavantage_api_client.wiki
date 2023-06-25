@@ -154,6 +154,39 @@ There are 4 different accounting reports:
 * **Income Statement** - also known as a profit and loss statement or P&L statement, is a financial statement that provides an overview of a company's revenues, expenses, and net income or loss over a specific period of time. It is one of the key financial statements used by investors to assess a company's profitability and financial performance.
 * **Earnings Statements** - An earnings statement, also known as an earnings report or earnings statement, is a financial statement that provides an overview of a company's revenue, expenses, and profit or loss for a specific period of time. It is commonly used by investors to evaluate a company's financial performance. 
 
+```
+from alphavantage_api_client import AlphavantageClient, GlobalQuote, AccountingReport
+
+def sample_accounting_reports():
+    client = AlphavantageClient()
+    event = {
+        "symbol": "TSLA"
+    }
+    earnings = client.get_earnings(event)
+    cash_flow = client.get_cash_flow(event)
+    balance_sheet = client.get_balance_sheet(event)
+    income_statement = client.get_income_statement(event)
+
+    print(earnings.json())
+    print(cash_flow.json())
+    print(balance_sheet.json())
+    print(income_statement.json())
+
+    reports = [earnings,cash_flow, balance_sheet, income_statement]
+
+    # show that each report is in the same type and how to access the annual and quarterly reports
+    for accounting_report in reports:
+        print(accounting_report.quarterlyReports) # array of  all quarterly report
+        print(accounting_report.annualReports) # array of all annual reports
+        print(accounting_report.get_most_recent_annual_report()) # get the most recent annual report
+        print(accounting_report.get_most_recent_quarterly_report()) # get the most recent quarterly report;
+
+
+if __name__ == "__main__":
+    sample_accounting_reports()
+
+```
+
 
 # Debugging / Logging
 
