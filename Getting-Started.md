@@ -117,23 +117,26 @@ print(f"Response data {global_quote.json()}")
 # Obtain Stock Price
 
 ```
-from alphavantage_api_client import AlphavantageClient
+from alphavantage_api_client import AlphavantageClient, GlobalQuote
 
-# see section above to specify api key
-#
-client = AlphavantageClient()
-event = {
-   "symbol": "ibm",
-   "interval": "5min"
-}
-global_quote = client.get_global_quote(event)
-assert global_quote.success, "Success field is missing or False"
-assert not global_quote.limit_reached, "Limit reached is true but not hitting API"
-assert global_quote.symbol == event["symbol"], "Symbol from results don't match event"
-assert "meta_data" not in global_quote, "Metadata should not be present since it's not in the api"
-assert len(global_quote.data) > 0, "Data field is zero or not present"
 
-print(f"Response data {global_quote.json()}")
+def sample_get_stock_price():
+    client = AlphavantageClient()
+    event = {
+        "symbol": "TSLA"
+    }
+    global_quote = client.get_global_quote(event)
+    if not global_quote.success:
+        raise ValueError(f"{global_quote.error_message}")
+    print(global_quote.json())  # convenience method that will convert to json
+    print(f"stock price: ${global_quote.get_price()}")  # convenience method to get stock price
+    print(f"trade volume: {global_quote.get_volume()}")  # convenience method to get volume
+    print(f"low price: ${global_quote.get_low_price()}")  # convenience method to get low price for the day
+
+
+if __name__ == "__main__":
+    sample_get_stock_price()
+
 ```
 
 # Obtain Accounting Reports / Financial Statements
