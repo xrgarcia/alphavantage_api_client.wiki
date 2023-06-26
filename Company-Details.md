@@ -87,6 +87,10 @@ _Event Params_
 The symbol of the ticker of your choice. For example: symbol=IBM.
 
 ## Earnings Statement
+An earnings statement, also known as an earnings report or earnings statement, is a financial statement that provides an overview of a company's revenue, expenses, and profit or loss for a specific period of time. It is commonly used by investors to evaluate a company's financial performance. 
+
+This API returns the annual and quarterly earnings (EPS) for the company of interest. Quarterly data also includes analyst estimates and surprise metrics. 
+
 
 ```
 from alphavantage_api_client import AlphavantageClient, AccountingReport
