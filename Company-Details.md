@@ -112,3 +112,26 @@ _Event Params_
 The symbol of the ticker of your choice. For example: symbol=IBM.
 
 ## Cash Flow Statement
+A cash flow statement is a financial statement that provides information about the cash inflows and outflows of a company during a specific period of time. It helps investors understand how a company generates and uses cash. 
+
+This API returns the annual and quarterly cash flow for the company of interest, with normalized fields [mapped to GAAP and IFRS taxonomies](https://documentation.alphavantage.co/FundamentalDataDocs/index.html) of the SEC. Data is generally refreshed on the same day a company reports its latest earnings and financials.
+
+```
+from alphavantage_api_client import AlphavantageClient, AccountingReport
+
+def sample_cash_flow():
+    client = AlphavantageClient()
+    cash_flow = client.get_cash_flow("TSLA")
+    print(cash_flow.get_most_recent_quarterly_report()) # get the newest quarterly statement
+    print(cash_flow.get_most_recent_annual_report()) # get the most recent annual report
+    print(cash_flow.quarterlyReports) # get [] quarterly reports
+    print(cash_flow.annualReports) # get [] annual reports
+
+if __name__ == "__main__":
+    sample_cash_flow()
+```
+_Event Params_
+
+❚ Required: symbol
+
+The symbol of the ticker of your choice. For example: symbol=IBM.
