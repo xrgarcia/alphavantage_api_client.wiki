@@ -31,6 +31,8 @@ The symbol of the ticker of your choice. For example: symbol=IBM.
 
 
 ## Balance Sheet
+A financial statement that provides a snapshot of a company's financial position at a specific point in time. It shows the company's assets, liabilities, and shareholders' equity.
+
 This API returns the annual and quarterly balance sheets for the company of interest, with normalized fields [mapped to GAAP and IFRS taxonomies](https://documentation.alphavantage.co/FundamentalDataDocs/index.html) of the SEC. Data is generally refreshed on the same day a company reports its latest earnings and financials.
 
 ```
