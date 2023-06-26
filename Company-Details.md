@@ -91,7 +91,6 @@ An earnings statement, also known as an earnings report or earnings statement, i
 
 This API returns the annual and quarterly earnings (EPS) for the company of interest. Quarterly data also includes analyst estimates and surprise metrics. 
 
-
 ```
 from alphavantage_api_client import AlphavantageClient, AccountingReport
 
@@ -106,5 +105,10 @@ def sample_earnings_statement():
     print(earnings.quarterlyReports) # get [] quarterly reports
     print(earnings.annualReports) # get [] annual reports
 ```
+_Event Params
+
+❚ Required: symbol
+
+The symbol of the ticker of your choice. For example: symbol=IBM.
 
 ## Cash Flow Statement
