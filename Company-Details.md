@@ -146,29 +146,33 @@ There might be times where you want to combine all 4 financial statements (incom
 from alphavantage_api_client import AlphavantageClient, Ticker
 
 def sample_ticker_usage():
-    """
-    combine all financial statements (income, cash flow, earnings and balance sheet) for the times you want
-    to store them together. It provides another dimensionality of the data
+   """
+    combine all financial statements (income, cash flow, earnings and balance sheet) for both
+     quarterly and annual reports. There migth be times you want to store/visualize them together 
+     thus providing another dimensionality of the data
     Returns:
 
     """
     aapl = (Ticker()
             .create_client()
-            .should_retry_once()
-            .from_symbol("AAPL")
-            .fetch_accounting_reports()
-            .correlate_accounting_reports())  # combines all 4 financial statements
+            .should_retry_once()  # this makes multiple calls and would fail of the free tier unless you enable this
+            .from_symbol("AAPL")  # define the company of interest
+            .fetch_accounting_reports()  # make the call to alpha vantage api
+            .correlate_accounting_reports()  # combines all 4 financial statements for quarterly and annually
+            )
 
+    # get the individual financial statements if needed
     earnings = aapl.get_earnings()
     income_statement = aapl.get_income_statement()
     balance_sheet = aapl.get_balance_sheet()
     cash_flow = aapl.get_cash_flow()
-    correlated_financial_statements = aapl.get_correlated_reports()
+
+    # get the combined financial statements and iterate easy
+    correlated_financial_statements = aapl.get_correlated_reports() # both quarterly and annually
 
     for fiscal_date_ending in correlated_financial_statements:
         combined_financial_statements = correlated_financial_statements[fiscal_date_ending]
         print(f"{fiscal_date_ending} = {combined_financial_statements}")
-
 
 
 if __name__ == "__main__":
