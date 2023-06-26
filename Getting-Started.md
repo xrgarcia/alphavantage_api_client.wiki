@@ -260,13 +260,36 @@ is as simple as adjusting your log levels.
 A free account only allows so many calls per min.  You can configure the client to use a simple cache and retry
 if it detects your limit has been reached. This way you can get the most out of your free tier :-)
 ```
-from alphavantage_api_client import AlphavantageClient
+from alphavantage_api_client import AlphavantageClient, GlobalQuote
 
-client = AlphavantageClient().should_retry_once().use_simple_cache()
-event = {
-        "symbol": "tsla"
-}
-global_quote = client.get_global_quote(event)
-client.clear_cache() # clear cache
+def sample_retry_when_limit_reached():
+    client = AlphavantageClient().use_simple_cache().should_retry_once()
+    symbols = ["TSLA","F","C","WFC","ZIM","PXD","PXD","POOL","INTC","INTU"] # more than 5 calls so should fail
+    for symbol in symbols:
+        event = {
+            "symbol": symbol
+        }
+        global_quote = client.get_global_quote(event)
+        print(f"symbol: {global_quote.symbol}, Price: {global_quote.get_price()}, success {global_quote.success}")
 
+    client.clear_cache() # when you are done making calls, clear cache
+    
+if __name__ == "__main__":
+    sample_retry_when_limit_reached()
+
+```
+Produces output
+```
+symbol: TSLA, Price: 256.6000, success True
+symbol: F, Price: 14.0200, success True
+symbol: C, Price: 46.0200, success True
+symbol: WFC, Price: 40.6100, success True
+symbol: ZIM, Price: 12.1800, success True
+symbol: PXD, Price: 198.6600, success True
+symbol: PXD, Price: 198.6600, success True
+symbol: POOL, Price: 352.3400, success True
+symbol: INTC, Price: 33.0000, success True
+symbol: INTU, Price: 452.6900, success True
+
+Process finished with exit code 0
 ```
