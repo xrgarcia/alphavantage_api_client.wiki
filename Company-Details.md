@@ -71,11 +71,11 @@ def sample_income_statement():
     event = {
         "symbol" : "TSLA"
     }
-    balance_sheet = client.get_income_statement(event)
-    print(balance_sheet.get_most_recent_quarterly_report()) # get the newest quarterly statement
-    print(balance_sheet.get_most_recent_annual_report()) # get the most recent annual report
-    print(balance_sheet.quarterlyReports) # get [] quarterly reports
-    print(balance_sheet.annualReports) # get [] annual reports
+    income_statement = client.get_income_statement(event)
+    print(income_statement.get_most_recent_quarterly_report()) # get the newest quarterly statement
+    print(income_statement.get_most_recent_annual_report()) # get the most recent annual report
+    print(income_statement.quarterlyReports) # get [] quarterly reports
+    print(income_statement.annualReports) # get [] annual reports
 
 if __name__ == "__main__":
     sample_income_statement()
@@ -87,5 +87,20 @@ _Event Params_
 The symbol of the ticker of your choice. For example: symbol=IBM.
 
 ## Earnings Statement
+
+```
+from alphavantage_api_client import AlphavantageClient, AccountingReport
+
+def sample_earnings_statement():
+    client = AlphavantageClient()
+    event = {
+        "symbol" : "TSLA"
+    }
+    earnings = client.get_earnings(event)
+    print(earnings.get_most_recent_quarterly_report()) # get the newest quarterly statement
+    print(earnings.get_most_recent_annual_report()) # get the most recent annual report
+    print(earnings.quarterlyReports) # get [] quarterly reports
+    print(earnings.annualReports) # get [] annual reports
+```
 
 ## Cash Flow Statement
