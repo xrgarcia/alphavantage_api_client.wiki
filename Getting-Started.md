@@ -121,12 +121,10 @@ print(f"Response data {global_quote.json()}")
 from alphavantage_api_client import AlphavantageClient, GlobalQuote
 
 
-def sample_get_stock_price():
+def sample_global_quote():
     client = AlphavantageClient()
-    event = {
-        "symbol": "TSLA"
-    }
-    global_quote = client.get_global_quote(event)
+
+    global_quote = client.get_global_quote("TSLA")
     if not global_quote.success:
         raise ValueError(f"{global_quote.error_message}")
     print(global_quote.json())  # convenience method that will convert to json
@@ -134,9 +132,8 @@ def sample_get_stock_price():
     print(f"trade volume: {global_quote.get_volume()}")  # convenience method to get volume
     print(f"low price: ${global_quote.get_low_price()}")  # convenience method to get low price for the day
 
-
 if __name__ == "__main__":
-    sample_get_stock_price()
+    sample_global_quote()
 
 ```
 returns the following output
@@ -160,28 +157,21 @@ from alphavantage_api_client import AlphavantageClient, GlobalQuote, AccountingR
 
 def sample_accounting_reports():
     client = AlphavantageClient()
-    event = {
-        "symbol": "TSLA"
-    }
-    earnings = client.get_earnings(event)
-    cash_flow = client.get_cash_flow(event)
-    balance_sheet = client.get_balance_sheet(event)
-    income_statement = client.get_income_statement(event)
-
-    print(earnings.json())
-    print(cash_flow.json())
-    print(balance_sheet.json())
-    print(income_statement.json())
-
+    earnings = client.get_earnings("TSLA")
+    cash_flow = client.get_cash_flow("TSLA")
+    balance_sheet = client.get_balance_sheet("TSLA")
+    income_statement = client.get_income_statement("TSLA")
     reports = [earnings,cash_flow, balance_sheet, income_statement]
 
     # show that each report is in the same type and how to access the annual and quarterly reports
     for accounting_report in reports:
+        if not accounting_report.success:
+            raise ValueError(f"{accounting_report.error_message}")
+        print(accounting_report.json())
         print(accounting_report.quarterlyReports) # array of  all quarterly report
         print(accounting_report.annualReports) # array of all annual reports
         print(accounting_report.get_most_recent_annual_report()) # get the most recent annual report
         print(accounting_report.get_most_recent_quarterly_report()) # get the most recent quarterly report;
-
 
 if __name__ == "__main__":
     sample_accounting_reports()
@@ -271,6 +261,11 @@ def sample_retry_when_limit_reached():
             "symbol": symbol
         }
         global_quote = client.get_global_quote(event)
+        if not global_quote.success:
+            raise ValueError(f"{global_quote.error_message}")
+
+        if global_quote.limit_reached:
+            raise ValueError(f"{global_quote.error_message}")
         print(f"symbol: {global_quote.symbol}, Price: {global_quote.get_price()}, success {global_quote.success}")
 
     client.clear_cache() # when you are done making calls, clear cache
