@@ -17,7 +17,23 @@ client = AlphavantageClient()
     print(f"trade volume: {global_quote.get_volume()}")  # convenience method to get volume
     print(f"low price: ${global_quote.get_low_price()}")  # convenience method to get low price for the day
 ```
+API Parameters
 
+❚ Required: function
+
+The API function of your choice.
+
+❚ Required: symbol
+
+The symbol of the global ticker of your choice. For example: symbol=IBM.
+
+❚ Optional: datatype
+
+By default, datatype=json. Strings json and csv are accepted with the following specifications: json returns the quote data in JSON format; csv returns the quote data as a CSV (comma separated value) file.
+
+❚ Required: apikey
+
+Your API key. Claim your free API key [here](https://www.alphavantage.co/support/#api-key).
 
 ## Intraday Quote
 
