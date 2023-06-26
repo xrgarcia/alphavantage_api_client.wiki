@@ -19,10 +19,6 @@ client = AlphavantageClient()
 ```
 _Supported Event Params_
 
-❚ Required: function
-
-The API function of your choice.
-
 ❚ Required: symbol
 
 The symbol of the global ticker of your choice. For example: symbol=IBM.
@@ -52,10 +48,6 @@ from alphavantage_api_client import AlphavantageClient, Quote
     print(quote.get_oldest_value()) # get the oldest quote
 ```
 _Supported Event Params_
-
-❚ Required: function
-
-The time series of your choice. In this case, function=TIME_SERIES_INTRADAY
 
 ❚ Required: symbol
 
