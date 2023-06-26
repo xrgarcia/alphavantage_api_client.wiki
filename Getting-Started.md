@@ -9,6 +9,7 @@ Create a simple python wrapper around [alpha vantage api](https://www.alphavanta
 
 # Overview
 * [How to Install](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#how-to-install)
+* [How to Specify API Key](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#specifying-api-key)
 * [Obtain Stock Price](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#how-to-install)
 * [Obtain Accouting / Financial Statements](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#how-to-install)
 * [Debugging / Logging](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started#debugging--logging)
