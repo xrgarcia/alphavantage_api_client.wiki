@@ -22,3 +22,18 @@ client = AlphavantageClient()
 ## Intraday Quote
 
 This API returns intraday time series of the equity specified, covering extended trading hours where applicable (e.g., 4:00am to 8:00pm Eastern Time for the US market). The intraday data is derived from the Securities Information Processor (SIP) market-aggregated data. You can query both raw (as-traded) and split/dividend-adjusted intraday data from this endpoint.
+
+```
+from alphavantage_api_client import AlphavantageClient, Quote
+
+ client = AlphavantageClient()
+    event = {
+        "symbol": "TSLA"
+    }
+    quote = client.get_intraday_quote(event)
+    print(quote.json())
+    print(f"success: {quote.success}") # injected by this library to show success
+    print(quote.data) # all data from alpha vantage
+    print(quote.get_most_recent_value()) # most recent quote
+    print(quote.get_oldest_value()) # get the oldest quote
+```
