@@ -31,9 +31,7 @@ The symbol of the global ticker of your choice. For example: symbol=IBM.
 
 By default, datatype=json. Strings json and csv are accepted with the following specifications: json returns the quote data in JSON format; csv returns the quote data as a CSV (comma separated value) file.
 
-❚ Required: apikey
 
-Your API key. Claim your free API key [here](https://www.alphavantage.co/support/#api-key).
 
 ## Intraday Quote
 
