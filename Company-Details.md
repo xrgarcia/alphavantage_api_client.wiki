@@ -105,7 +105,7 @@ def sample_earnings_statement():
     print(earnings.quarterlyReports) # get [] quarterly reports
     print(earnings.annualReports) # get [] annual reports
 ```
-_Event Params
+_Event Params_
 
 ❚ Required: symbol
 
