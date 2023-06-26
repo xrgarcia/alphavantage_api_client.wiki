@@ -60,6 +60,31 @@ The symbol of the ticker of your choice. For example: symbol=IBM.
 
 
 ## Income Statement
+Also known as a profit and loss statement or P&L statement, is a financial statement that provides an overview of a company's revenues, expenses, and net income or loss over a specific period of time. It is one of the key financial statements used by investors to assess a company's profitability and financial performance.
+
+This API returns the annual and quarterly income statements for the company of interest, with normalized fields [mapped to GAAP and IFRS taxonomies](https://documentation.alphavantage.co/FundamentalDataDocs/index.html) of the SEC. Data is generally refreshed on the same day a company reports its latest earnings and financials.
+```
+from alphavantage_api_client import AlphavantageClient, AccountingReport
+
+def sample_income_statement():
+    client = AlphavantageClient()
+    event = {
+        "symbol" : "TSLA"
+    }
+    balance_sheet = client.get_income_statement(event)
+    print(balance_sheet.get_most_recent_quarterly_report()) # get the newest quarterly statement
+    print(balance_sheet.get_most_recent_annual_report()) # get the most recent annual report
+    print(balance_sheet.quarterlyReports) # get [] quarterly reports
+    print(balance_sheet.annualReports) # get [] annual reports
+
+if __name__ == "__main__":
+    sample_income_statement()
+```
+_Event Params_
+
+❚ Required: symbol
+
+The symbol of the ticker of your choice. For example: symbol=IBM.
 
 ## Earnings Statement
 
