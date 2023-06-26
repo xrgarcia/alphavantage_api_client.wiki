@@ -17,7 +17,7 @@ client = AlphavantageClient()
     print(f"trade volume: {global_quote.get_volume()}")  # convenience method to get volume
     print(f"low price: ${global_quote.get_low_price()}")  # convenience method to get low price for the day
 ```
-API Parameters
+_Supported Parameters_
 
 ❚ Required: function
 
@@ -51,7 +51,7 @@ from alphavantage_api_client import AlphavantageClient, Quote
     print(quote.get_most_recent_value()) # most recent quote
     print(quote.get_oldest_value()) # get the oldest quote
 ```
-API Parameters
+_Supported Parameters_
 
 ❚ Required: function
 
