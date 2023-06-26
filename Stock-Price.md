@@ -16,6 +16,8 @@ client = AlphavantageClient()
     print(f"stock price: ${global_quote.get_price()}")  # convenience method to get stock price
     print(f"trade volume: {global_quote.get_volume()}")  # convenience method to get volume
     print(f"low price: ${global_quote.get_low_price()}")  # convenience method to get low price for the day
+    # and more!
+
 ```
 _Supported Event Params_
 
