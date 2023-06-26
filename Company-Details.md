@@ -138,3 +138,39 @@ _Event Params_
 ❚ Required: symbol
 
 The symbol of the ticker of your choice. For example: symbol=IBM.
+
+## Combining Financial Statements
+There might be times where you want to combine all 4 financial statements (income, cash flow, earnings and balance sheet) into one object. The ```Ticker``` abstraction makes that easy
+
+```
+from alphavantage_api_client import AlphavantageClient, Ticker
+
+def sample_ticker_usage():
+    """
+    combine all financial statements (income, cash flow, earnings and balance sheet) for the times you want
+    to store them together. It provides another dimensionality of the data
+    Returns:
+
+    """
+    aapl = (Ticker()
+            .create_client()
+            .should_retry_once()
+            .from_symbol("AAPL")
+            .fetch_accounting_reports()
+            .correlate_accounting_reports())  # combines all 4 financial statements
+
+    earnings = aapl.get_earnings()
+    income_statement = aapl.get_income_statement()
+    balance_sheet = aapl.get_balance_sheet()
+    cash_flow = aapl.get_cash_flow()
+    correlated_financial_statements = aapl.get_correlated_reports()
+
+    for fiscal_date_ending in correlated_financial_statements:
+        combined_financial_statements = correlated_financial_statements[fiscal_date_ending]
+        print(f"{fiscal_date_ending} = {combined_financial_statements}")
+
+
+
+if __name__ == "__main__":
+    sample_ticker_usage()
+```
