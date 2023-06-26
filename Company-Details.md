@@ -31,6 +31,31 @@ The symbol of the ticker of your choice. For example: symbol=IBM.
 
 
 ## Balance Sheet
+This API returns the annual and quarterly balance sheets for the company of interest, with normalized fields [mapped to GAAP and IFRS taxonomies](https://documentation.alphavantage.co/FundamentalDataDocs/index.html) of the SEC. Data is generally refreshed on the same day a company reports its latest earnings and financials.
+
+```
+from alphavantage_api_client import AlphavantageClient, AccountingReport
+
+def sample_balance_sheet():
+    client = AlphavantageClient()
+    event = {
+        "symbol" : "TSLA"
+    }
+    balance_sheet = client.get_balance_sheet(event)
+    print(balance_sheet.get_most_recent_quarterly_report()) # get the newest quarterly statement
+    print(balance_sheet.get_most_recent_annual_report()) # get the most recent annual report
+    print(balance_sheet.quarterlyReports) # get [] quarterly reports
+    print(balance_sheet.annualReports) # get [] annual reports
+
+if __name__ == "__main__":
+    sample_balance_sheet()
+```
+_Event Params_
+
+❚ Required: symbol
+
+The symbol of the ticker of your choice. For example: symbol=IBM.
+
 
 ## Income Statement
 
