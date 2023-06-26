@@ -121,7 +121,10 @@ from alphavantage_api_client import AlphavantageClient, AccountingReport
 
 def sample_cash_flow():
     client = AlphavantageClient()
-    cash_flow = client.get_cash_flow("TSLA")
+    event = {
+        "symbol" : "TSLA"
+    }
+    cash_flow = client.get_cash_flow(event)
     print(cash_flow.get_most_recent_quarterly_report()) # get the newest quarterly statement
     print(cash_flow.get_most_recent_annual_report()) # get the most recent annual report
     print(cash_flow.quarterlyReports) # get [] quarterly reports
