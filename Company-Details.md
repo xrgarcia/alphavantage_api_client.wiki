@@ -146,19 +146,19 @@ There might be times where you want to combine all 4 financial statements (incom
 from alphavantage_api_client import AlphavantageClient, Ticker
 
 def sample_ticker_usage():
-   """
+    """
     combine all financial statements (income, cash flow, earnings and balance sheet) for both
-     quarterly and annual reports. There migth be times you want to store/visualize them together 
+     quarterly and annual reports. There migth be times you want to store/visualize them together
      thus providing another dimensionality of the data
     Returns:
 
     """
     aapl = (Ticker()
             .create_client()
-            .should_retry_once()  # this makes multiple calls and would fail of the free tier unless you enable this
+            .should_retry_once()  # auto retry when limit reached
             .from_symbol("AAPL")  # define the company of interest
             .fetch_accounting_reports()  # make the call to alpha vantage api
-            .correlate_accounting_reports()  # combines all 4 financial statements for quarterly and annually
+            .correlate_accounting_reports()  # combines all 4 financial statements
             )
 
     # get the individual financial statements if needed
