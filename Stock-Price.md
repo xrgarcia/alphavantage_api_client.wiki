@@ -66,5 +66,3 @@ By default, outputsize=compact. Strings compact and full are accepted with the f
 ❚ Optional: datatype
 
 By default, datatype=json. Strings json and csv are accepted with the following specifications: json returns the intraday time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
-
-❚ Required: apikey
