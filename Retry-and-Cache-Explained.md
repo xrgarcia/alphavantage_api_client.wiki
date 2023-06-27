@@ -23,6 +23,7 @@ def sample_retry_when_limit_reached():
         print(f"symbol: {global_quote.symbol}, Price: {global_quote.get_price()}, success {global_quote.success}")
 
     client.clear_cache()  # when you are done making calls, clear cache
+
 if __name__ == "__main__":
     sample_ticker_usage()
 
