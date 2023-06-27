@@ -10,7 +10,7 @@ The ```AlphavantageClient``` uses an In-Memory Caching mechanism where your para
 The retry mechanism only triggers when the client detects that you have hit your limit. It can determine this accurately because it uses the response text as it's indicator. As a result, the client will calculate the time from the last call and pause up to a minute before making a subsequent call.  Note in the same example ```logging.info``` turned on:
 
 
-Note the lines where it found ```PXD``` response in cache, and the lines indicating the sleep time.  You will not have to worry as much about your free account limits within a single threaded context. I recommend that if you continue with a free account within a multi-threaded / multi-processed system, create a queue of all your calls.
+Note the lines where it found ```PXD``` response in cache, and the lines indicating the sleep time.  You will not have to worry as much about your free account limits within a single threaded context. If your situation requires multi-threading or multi-processing then create a queue of all your calls needed.
 
 #### Full Example
 ```
