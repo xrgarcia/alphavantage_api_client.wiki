@@ -2,37 +2,17 @@
 
 The benefit of enabling caching, it will reduce the number of calls against your free account. At present your free account only allows 5 calls per minute. 
 
-The ```AlphavantageClient``` uses an In-Memory Caching mechanism uses the parameters (i.e. symbol, function, interval, format, etc) you provide as a key into a dictionary. If you have already requested data with those attributes then it will simply return it from the cache. The cache will continue to grow until you call the ```client.clear_cache()```.  Here is a full example:
+The ```AlphavantageClient``` uses an In-Memory Caching mechanism where your parameters (i.e. symbol, function, interval, format, etc) are used as a key into a dictionary. This is similar to how SQL uses the SQL statement to cache it's responses. If you have already requested data with those attributes then it will simply return it from the cache. The cache will continue to grow until you call the ```client.clear_cache()```(See full example below)
 
-```
-from alphavantage_api_client import AlphavantageClient, GlobalQuote
-
-def sample_retry_when_limit_reached():
-    client = AlphavantageClient().use_simple_cache().should_retry_once()
-    symbols = ["TSLA", "F", "C", "WFC", "ZIM", "PXD", "PXD", "POOL", "INTC", "INTU"]  # more than 5 calls so should fail
-    for symbol in symbols:
-        event = {
-            "symbol": symbol
-        }
-        global_quote = client.get_global_quote(event)
-        if not global_quote.success:
-            raise ValueError(f"{global_quote.error_message}")
-
-        if global_quote.limit_reached:
-            raise ValueError(f"{global_quote.error_message}")
-        print(f"symbol: {global_quote.symbol}, Price: {global_quote.get_price()}, success {global_quote.success}")
-
-    client.clear_cache()  # when you are done making calls, clear cache
-
-if __name__ == "__main__":
-    sample_ticker_usage()
-
-```
 
 ## Retry When Limit Reached
 
-The retry mechanism only triggers when the client detects that you have hit your limit. It can determine this accurately because it uses the response text as it's indicator. As a result, the client will calculate the time from the last call and pause up to a minute before making a subsequent call.  Here is a full example with ```logging.info``` turned on:
+The retry mechanism only triggers when the client detects that you have hit your limit. It can determine this accurately because it uses the response text as it's indicator. As a result, the client will calculate the time from the last call and pause up to a minute before making a subsequent call.  Note in the same example ```logging.info``` turned on:
 
+
+Note the lines where it found ```PXD``` response in cache, and the lines indicating the sleep time.  You will not have to worry as much about your free account limits within a single threaded context. I recommend that if you continue with a free account within a multi-threaded / multi-processed system, create a queue of all your calls.
+
+#### Full Example
 ```
 from alphavantage_api_client import AlphavantageClient, GlobalQuote
 import logging
@@ -110,4 +90,3 @@ symbol: AAPL, Price: 185.2700, success True
 
 Process finished with exit code 0
 ```
-Note the lines where it found ```PXD``` response in cache, and the lines indicating the sleep time.  You will not have to worry as much about your free account limits within a single threaded context. I recommend that if you continue with a free account within a multi-threaded / multi-processed system, create a queue of all your calls.
