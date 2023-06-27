@@ -2,7 +2,7 @@
 
 The benefit of enabling caching, it will reduce the number of calls against your free account. At present your free account only allows 5 calls per minute. 
 
-The ```AlphavantageClient``` uses an In-Memory Caching mechanism where your parameters (i.e. symbol, function, interval, format, etc) are used as a key into a dictionary. This is similar to how SQL uses the SQL statement to cache it's responses. If you have already requested data with those attributes then it will simply return it from the cache. The cache will continue to grow until you call the ```client.clear_cache()```(See full example below)
+The ```AlphavantageClient``` uses an In-Memory Caching mechanism where your parameters (i.e. symbol, function, interval, format, etc) are used as a key into a dictionary. This is similar to how SQL uses the SQL statement to cache it's responses. If you have already requested data with those attributes then it will simply return it from the cache. You can enable this by calling ```client.use_simple_cache()```.  The cache will continue to grow until you call the ```client.clear_cache()```(See full example below)
 
 
 ## Retry When Limit Reached
