@@ -1,6 +1,6 @@
 ## Why use this
 
-The client does look at the response text from alpha vantage api to determine ```successs```, ```limit_reached```, and converts responses into pydantic objects so you can have typing and consistency in your logic. Using ```client.get_data_from_alpha_vantage(...)``` will bypass the typing processes. Here is a full example:
+The client looks at the response text from alpha vantage api to determine ```successs```, ```limit_reached```, and converts responses into pydantic objects so you can have typing and consistency in your logic. Using ```client.get_data_from_alpha_vantage(...)``` will bypass the typing processes. Here is a full example:
 
 ```
 from alphavantage_api_client import AlphavantageClient
