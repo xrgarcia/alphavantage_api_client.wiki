@@ -1,7 +1,7 @@
 * ## [Getting Started](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started)
 * ## [Stock Price](https://github.com/xrgarcia/alphavantage_api_client/wiki/Stock-Price)
 * ## [Company](https://github.com/xrgarcia/alphavantage_api_client/wiki/Company-Details)
-* ## [Retry and Cache](https://github.com/xrgarcia/alphavantage_api_client/wiki/Optimize-Your-Free-Account)
+* ## [Retry and Cache](https://github.com/xrgarcia/alphavantage_api_client/wiki/Retry-and-Cache-Explained)
 * ## [ForEX](https://github.com/xrgarcia/alphavantage_api_client/wiki/Foreign-Exchange)
 * ## [Technical Indicators](https://github.com/xrgarcia/alphavantage_api_client/wiki/Technical-Indicators)
 * ## [Crypto](https://github.com/xrgarcia/alphavantage_api_client/wiki/Crypto)
