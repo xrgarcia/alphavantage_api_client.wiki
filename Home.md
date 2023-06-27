@@ -7,3 +7,5 @@ If you are new to this library, take a look at our [getting started](https://git
 If you are looking for company overview (name, description, dividend info, etc) or financial statements (i.e. cash flow, earnings, balance sheet or income statement) then take a look at [Company Info](https://github.com/xrgarcia/alphavantage_api_client/wiki/Company-Details)
 
 If you are looking to get the most our of your free account, then you will want to understand the retry and caching options. Please visit our [Retry and Caching](https://github.com/xrgarcia/alphavantage_api_client/wiki/Retry-and-Cache-Explained) page.
+
+If you are looking to have low level, direct access to the api end point, then take a look at our [direct access to alpha vantage api](https://github.com/xrgarcia/alphavantage_api_client/wiki/Direct-Access-to-API)
