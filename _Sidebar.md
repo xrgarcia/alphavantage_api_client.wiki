@@ -2,3 +2,4 @@
 * ## [Stock Price](https://github.com/xrgarcia/alphavantage_api_client/wiki/Stock-Price)
 * ## [Company](https://github.com/xrgarcia/alphavantage_api_client/wiki/Company-Details)
 * ## [Retry and Cache](https://github.com/xrgarcia/alphavantage_api_client/wiki/Retry-and-Cache-Explained)
+* ## [Direct Access to API](https://github.com/xrgarcia/alphavantage_api_client/wiki/Direct-Access-to-API)
