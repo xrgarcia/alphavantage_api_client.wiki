@@ -110,3 +110,4 @@ symbol: AAPL, Price: 185.2700, success True
 
 Process finished with exit code 0
 ```
+Note the lines where it found ```PXD``` response in cache, and the lines indicating the sleep time.  You will not have to worry as much about your free account limits within a single threaded context. I recommend that if you continue with a free account within a multi-threaded / multi-processed system, create a queue of all your calls.
