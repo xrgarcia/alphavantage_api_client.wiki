@@ -26,4 +26,4 @@ Produces the following output
 
 Process finished with exit code 0
 ```
-You can see that this function injects a few fields into the response ```success```, ```limit_reached```, and ```status_code```.
+You can see that this function injects a few fields into the response ```success```, ```limit_reached```, and ```status_code```, so you can easily determine these conditions.
