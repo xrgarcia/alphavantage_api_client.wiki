@@ -10,4 +10,4 @@ If you are looking for company overview (name, description, dividend info, etc) 
 
 If you are looking to get the most our of your free account, then you will want to understand the retry and caching options. Please visit our [Retry and Caching](https://github.com/xrgarcia/alphavantage_api_client/wiki/Retry-and-Cache-Explained) page.
 
-If you are looking to have low level, direct access to the api end point, then take a look at our [direct access to alpha vantage api](https://github.com/xrgarcia/alphavantage_api_client/wiki/Direct-Access-to-API)
+If you are looking to have low level, direct access to the api end point, then take a look at our [direct access to api](https://github.com/xrgarcia/alphavantage_api_client/wiki/Direct-Access-to-API) page.
