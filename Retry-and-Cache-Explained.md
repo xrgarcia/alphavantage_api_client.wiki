@@ -2,7 +2,7 @@
 
 The benefit of enabling caching, it will reduce the number of calls against your free account. At present your free account only allows 5 calls per minute. 
 
-The ```AlphavantageClient``` uses an In-Memory Caching mechanism uses the parameters (i.e. symbol, function, interval, format, etc) you provide as a key into a dictionary. If you have already requested data with those attributes then it will simply return it from the cache. The cache will continue to grow until you call the '''client.clear_cache()'''.  Here is a full example
+The ```AlphavantageClient``` uses an In-Memory Caching mechanism uses the parameters (i.e. symbol, function, interval, format, etc) you provide as a key into a dictionary. If you have already requested data with those attributes then it will simply return it from the cache. The cache will continue to grow until you call the ```client.clear_cache()```.  Here is a full example
 
 ```
 from alphavantage_api_client import AlphavantageClient, GlobalQuote
