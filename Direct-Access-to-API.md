@@ -1,1 +1,28 @@
-asdfasdf
+## Why use this
+
+The client does look at the response text from alpha vantage api to determine ```successs```, ```limit_reached```, and normalizes the responses so you can have consistency in your logic. Using ```client.get_data_from_alpha_vantage(...)``` will bypass these processes. This is the underlying method the client uses to interact with alpha vantage api.  Here is a full example:
+
+```
+from alphavantage_api_client import AlphavantageClient
+import logging
+
+def sample_direct_access():
+    client = AlphavantageClient()
+    event = {
+        "symbol" : "AAPL",
+        "function" : "GLOBAL_QUOTE"
+    } # EACH ATTRIBUTE IS EXACTLY SUPPORTED BY END POINTS
+
+    response = client.get_data_from_alpha_vantage(event)
+    print(response) # a dictionary with exact response from Alpha Vantage End point you requested
+
+
+if __name__ == "__main__":
+    sample_direct_access()
+```
+Produces the following output
+```
+{'success': True, 'limit_reached': False, 'status_code': 200, 'Global Quote': {'01. symbol': 'AAPL', '02. open': '186.8300', '03. high': '188.0500', '04. low': '185.2300', '05. price': '185.2700', '06. volume': '48088661', '07. latest trading day': '2023-06-26', '08. previous close': '186.6800', '09. change': '-1.4100', '10. change percent': '-0.7553%'}, 'symbol': 'AAPL'}
+
+Process finished with exit code 0
+```
