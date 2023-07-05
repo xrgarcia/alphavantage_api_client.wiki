@@ -10,7 +10,7 @@ The ```AlphavantageClient``` uses an In-Memory Caching mechanism where your para
 At present the Alpha Vantage API only allows 5 calls per min with a free account. This means you would need to build retry logic to maximize your calls.  We have already done that for you! As a result, the client will calculate the time from the last call and pause up to a minute before making a subsequent call. You can enable this by calling ```client.should_retry_once()```.
 
 
-Note the lines in the output where it found ```PXD``` response in cache, and the lines indicating the sleep time.  You will not have to worry as much about your free account limits within a single threaded context. If your situation requires multi-threading or multi-processing then create a queue of all your calls needed.
+Note the lines in the output below where it found ```PXD``` response in cache, and the lines indicating the sleep time.  You will not have to worry as much about your free account limits within a single threaded context. If your situation requires multi-threading or multi-processing then create a queue of all your calls needed.
 
 #### Full Example
 ```
