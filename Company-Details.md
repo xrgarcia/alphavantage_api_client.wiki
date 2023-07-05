@@ -140,7 +140,7 @@ _Event Params_
 The symbol of the ticker of your choice. For example: symbol=IBM.
 
 ## Combining Financial Statements
-There might be times where you want to combine all 4 financial statements (income, cash flow, earnings and balance sheet) into one object. The ```Ticker``` abstraction makes that easy
+There might be times where you want to combine all 4 financial statements (income, cash flow, earnings and balance sheet) into one object. The ```Ticker``` abstraction makes that easy. This will produce a dictionary where the key is the fiscal date ending and the value is a dictionary with all values from each financial statement.
 
 ```
 from alphavantage_api_client import AlphavantageClient, Ticker
