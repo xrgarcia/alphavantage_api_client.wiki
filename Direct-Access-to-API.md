@@ -3,7 +3,7 @@
 The Alpha Vantage API responses vary from end point to end point. This client provides a top level consistent data structure so your code can be as clean as possible.  However, i want users that are familiar with the api, can have direct access. You can achieve this by using the ```client.get_data_from_alpha_vantage(...)```.
 
 
-The client looks at the response text from alpha vantage api to determine ```successs```, ```limit_reached```, and converts responses into pydantic objects so you can have typing and consistency in your logic. Using ```client.get_data_from_alpha_vantage(...)``` will bypass the typing processes. Here is a full example:
+The client injects a few fields: ```successs```, ```limit_reached```, but gives you exact response from the API. Here is a full example:
 
 ```
 from alphavantage_api_client import AlphavantageClient
