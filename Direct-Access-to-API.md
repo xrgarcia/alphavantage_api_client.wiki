@@ -1,9 +1,9 @@
 ## Why use this
 
-The Alpha Vantage API responses vary from end point to end point. This client provides a top level consistent data structure so your code can be as clean as possible.  However, i want users that are familiar with the api, can have direct access. You can achieve this by using the ```client.get_data_from_alpha_vantage(...)```.
+The Alpha Vantage API responses vary from end point to end point. This client provides a top level consistent data structure so your code can be as clean as possible.  However, you may want direct access to the alpha vantage api thus having minimal manipulation of your responses. You can achieve this by using the ```client.get_data_from_alpha_vantage(...)```.
 
 
-The client injects a few fields: ```successs```, ```limit_reached```, ```status_code``` and gives you exact response from the API. Here is a full example:
+This method does inject a few fields: ```successs```, ```limit_reached```, ```status_code``` and gives you exact response from the API. Here is a full example:
 
 ```
 from alphavantage_api_client import AlphavantageClient
