@@ -4,7 +4,7 @@ Thank you for choosing our project to help with your stock market data needs.
 
 If you are new to this library, take a look at our [getting started](https://github.com/xrgarcia/alphavantage_api_client/wiki/Getting-Started).... Happy quoting!
 
-If you are looking for more information on obtaining stock price qutoes, see our [Stock Price](https://github.com/xrgarcia/alphavantage_api_client/wiki/Stock-Price) page.
+If you are looking for more information on stock price quotes, see our [Stock Price](https://github.com/xrgarcia/alphavantage_api_client/wiki/Stock-Price) page.
 
 If you are looking for company overview (name, description, dividend info, etc) or financial statements (i.e. cash flow, earnings, balance sheet or income statement) then take a look at [Company](https://github.com/xrgarcia/alphavantage_api_client/wiki/Company-Details) page.
 
