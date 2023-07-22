@@ -65,7 +65,7 @@ Free Cash Flow per Share is a variation of free cash flow that indicates the amo
 
 FCF per Share = Free Cash Flow / Number of Outstanding Shares
 
-## Full example
+## Code example
 ```
 def calc_free_cash_flow(free_cash_flow_statement: dict, multiple: Decimal = Decimal(1)) -> Decimal:
     capitalExpenditures = free_cash_flow_statement.get('capitalExpenditures', Decimal('0.00'))
