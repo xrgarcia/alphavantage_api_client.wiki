@@ -19,7 +19,7 @@ Capital Expenditures: This refers to the amount of money a company spends on pur
 
 ## Code Example
 ```
-from alphavantage_api_client import AlphavantageClient, GlobalQuote, Quote, AccountingReport, CompanyOverview, Ticker
+from alphavantage_api_client import AlphavantageClient, AccountingReport
 import logging
 from decimal import Decimal
 
