@@ -53,7 +53,7 @@ if __name__ == "__main__":
 Produces output
 ```
 
-operatingCashflow = $14.724, capitalExpenditures = $7.158 
+operatingCashflow = $14.724b, capitalExpenditures = $7.158b 
 FCF for 2022-12-31 for TSLA was $7.566b
 
 Process finished with exit code 0
