@@ -34,11 +34,11 @@ def calculate_free_cash_flow_last_fiscal_year():
     print(f"FCF for {fiscalDateEnding} for {symbol} was ${last_year_fcf}b")
 
 
-def calc_free_cash_flow(free_cash_flow_financials: dict, multiple: Decimal) -> Decimal:
-    capitalExpenditures = free_cash_flow_financials.get('capitalExpenditures', Decimal('0.00'))
+def calc_free_cash_flow(free_cash_flow_statement: dict, multiple: Decimal) -> Decimal:
+    capitalExpenditures = free_cash_flow_statement.get('capitalExpenditures', Decimal('0.00'))
     capitalExpenditures = Decimal(capitalExpenditures) / multiple
 
-    operatingCashflow = free_cash_flow_financials.get('operatingCashflow', Decimal('0.00'))
+    operatingCashflow = free_cash_flow_statement.get('operatingCashflow', Decimal('0.00'))
     operatingCashflow = Decimal(operatingCashflow) / multiple
 
     free_cash_flow = operatingCashflow - capitalExpenditures
