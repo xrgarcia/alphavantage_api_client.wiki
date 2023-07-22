@@ -46,7 +46,7 @@ if __name__ == "__main__":
 ```
 Produces output
 ```
-/home/xrgarcia/code/github/alphavantage_api_client/venv/bin/python /home/xrgarcia/code/github/alphavantage_api_client/examples/getting_started.py 
+
 operatingCashflow = $14.724, capitalExpenditures = $7.158 
 FCF for 2022-12-31 for TSLA was $7.566b
 
