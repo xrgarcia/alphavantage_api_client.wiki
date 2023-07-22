@@ -23,7 +23,7 @@ from alphavantage_api_client import AlphavantageClient, GlobalQuote, Quote, Acco
 import logging
 from decimal import Decimal
 
-def calculate_free_cash_flow_last_qrter():
+def calculate_free_cash_flow_last_fiscal_year():
     client = AlphavantageClient()
     symbol = "TSLA"
     one_billion = Decimal(1000000000.00)
@@ -42,7 +42,7 @@ def calculate_free_cash_flow_last_qrter():
 
 
 if __name__ == "__main__":
-    calculate_free_cash_flow_last_qrter()
+    calculate_free_cash_flow_last_fiscal_year()
 ```
 Produces output
 ```
