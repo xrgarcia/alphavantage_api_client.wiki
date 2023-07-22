@@ -44,6 +44,14 @@ def calculate_free_cash_flow_last_qrter():
 if __name__ == "__main__":
     calculate_free_cash_flow_last_qrter()
 ```
+Produces output
+```
+/home/xrgarcia/code/github/alphavantage_api_client/venv/bin/python /home/xrgarcia/code/github/alphavantage_api_client/examples/getting_started.py 
+operatingCashflow = $14.724, capitalExpenditures = $7.158 
+FCF for 2022-12-31 for TSLA was $7.566b
+
+Process finished with exit code 0
+```
 
 ## Free Cash Flow per Share:
 Free Cash Flow per Share is a variation of free cash flow that indicates the amount of cash a company generates for each outstanding share of its stock. It is calculated by dividing the free cash flow by the number of outstanding shares. This metric helps investors assess the value they receive for each share they own.
