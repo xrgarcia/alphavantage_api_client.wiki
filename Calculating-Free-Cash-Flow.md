@@ -17,6 +17,34 @@ Operating Cash Flow: It represents the cash generated from the company's core op
 
 Capital Expenditures: This refers to the amount of money a company spends on purchasing or maintaining assets like equipment, buildings, or machinery. It represents the investments made by the company.
 
+## Code Example
+```
+from alphavantage_api_client import AlphavantageClient, GlobalQuote, Quote, AccountingReport, CompanyOverview, Ticker
+import logging
+from decimal import Decimal
+
+def calculate_free_cash_flow_last_qrter():
+    client = AlphavantageClient()
+    symbol = "TSLA"
+    one_billion = Decimal(1000000000.00)
+    cash_flow_tsla = client.get_cash_flow(symbol)
+    last_year_cash_flow = cash_flow_tsla.get_most_recent_annual_report()
+    fiscalDateEnding = last_year_cash_flow.get('fiscalDateEnding', 'Not Provided')
+    capitalExpenditures = last_year_cash_flow.get('capitalExpenditures', Decimal('0.00'))
+    capitalExpenditures = Decimal(capitalExpenditures) /one_billion
+
+    operatingCashflow = last_year_cash_flow.get('operatingCashflow', Decimal('0.00'))
+    operatingCashflow = Decimal(operatingCashflow)/one_billion
+
+    last_year_fcf = operatingCashflow - capitalExpenditures
+    print(f"operatingCashflow = ${operatingCashflow}b, capitalExpenditures = ${capitalExpenditures}b ")
+    print(f"FCF for {fiscalDateEnding} for {symbol} was ${last_year_fcf}b")
+
+
+if __name__ == "__main__":
+    calculate_free_cash_flow_last_qrter()
+```
+
 ## Free Cash Flow per Share:
 Free Cash Flow per Share is a variation of free cash flow that indicates the amount of cash a company generates for each outstanding share of its stock. It is calculated by dividing the free cash flow by the number of outstanding shares. This metric helps investors assess the value they receive for each share they own.
 
