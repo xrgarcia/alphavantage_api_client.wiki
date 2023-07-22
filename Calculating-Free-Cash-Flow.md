@@ -67,6 +67,10 @@ FCF per Share = Free Cash Flow / Number of Outstanding Shares
 
 ## Code example
 ```
+from alphavantage_api_client import AlphavantageClient, AccountingReport, CompanyOverview
+import logging
+from decimal import Decimal
+
 def calc_free_cash_flow(free_cash_flow_statement: dict, multiple: Decimal = Decimal(1)) -> Decimal:
     capitalExpenditures = free_cash_flow_statement.get('capitalExpenditures', Decimal('0.00'))
     capitalExpenditures = Decimal(capitalExpenditures) / multiple
