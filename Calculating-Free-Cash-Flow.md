@@ -28,9 +28,9 @@ def calculate_free_cash_flow_last_fiscal_year():
     symbol = "TSLA"
     one_billion = Decimal(1000000000.00)
     cash_flow_tsla = client.get_cash_flow(symbol)
-    last_year_cash_flow = cash_flow_tsla.get_most_recent_annual_report()
-    last_year_fcf = calc_free_cash_flow(last_year_cash_flow, one_billion)
-    fiscalDateEnding = last_year_cash_flow.get('fiscalDateEnding', 'Not Provided')
+    last_year_cash_flow_statement = cash_flow_tsla.get_most_recent_annual_report()
+    last_year_fcf = calc_free_cash_flow(last_year_cash_flow_statement, one_billion)
+    fiscalDateEnding = last_year_cash_flow_statement.get('fiscalDateEnding', 'Not Provided')
     print(f"FCF for {fiscalDateEnding} for {symbol} was ${last_year_fcf}b")
 
 
