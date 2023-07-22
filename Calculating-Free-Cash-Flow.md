@@ -29,17 +29,23 @@ def calculate_free_cash_flow_last_fiscal_year():
     one_billion = Decimal(1000000000.00)
     cash_flow_tsla = client.get_cash_flow(symbol)
     last_year_cash_flow = cash_flow_tsla.get_most_recent_annual_report()
+    last_year_fcf = calc_free_cash_flow(last_year_cash_flow, one_billion)
     fiscalDateEnding = last_year_cash_flow.get('fiscalDateEnding', 'Not Provided')
-    capitalExpenditures = last_year_cash_flow.get('capitalExpenditures', Decimal('0.00'))
-    capitalExpenditures = Decimal(capitalExpenditures) /one_billion
-
-    operatingCashflow = last_year_cash_flow.get('operatingCashflow', Decimal('0.00'))
-    operatingCashflow = Decimal(operatingCashflow)/one_billion
-
-    last_year_fcf = operatingCashflow - capitalExpenditures
-    print(f"operatingCashflow = ${operatingCashflow}b, capitalExpenditures = ${capitalExpenditures}b ")
     print(f"FCF for {fiscalDateEnding} for {symbol} was ${last_year_fcf}b")
 
+
+def calc_free_cash_flow(free_cash_flow_financials: dict, multiple: Decimal) -> Decimal:
+    capitalExpenditures = free_cash_flow_financials.get('capitalExpenditures', Decimal('0.00'))
+    capitalExpenditures = Decimal(capitalExpenditures) / multiple
+
+    operatingCashflow = free_cash_flow_financials.get('operatingCashflow', Decimal('0.00'))
+    operatingCashflow = Decimal(operatingCashflow) / multiple
+
+    free_cash_flow = operatingCashflow - capitalExpenditures
+    print(f"operatingCashflow = ${operatingCashflow}b, capitalExpenditures = ${capitalExpenditures}b ")
+
+
+    return free_cash_flow
 
 if __name__ == "__main__":
     calculate_free_cash_flow_last_fiscal_year()
