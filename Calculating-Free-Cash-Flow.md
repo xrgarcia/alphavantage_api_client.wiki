@@ -31,7 +31,7 @@ def calculate_free_cash_flow_last_fiscal_year():
     last_year_cash_flow_statement = cash_flow_statements.get_most_recent_annual_report()
     last_year_fcf = calc_free_cash_flow(last_year_cash_flow_statement, one_billion)
     fiscalDateEnding = last_year_cash_flow_statement.get('fiscalDateEnding', 'Not Provided')
-    print(f"FCF for {fiscalDateEnding} for {symbol} was ${last_year_fcf}b")
+    print(f"FCF as of {fiscalDateEnding} for {symbol} was ${last_year_fcf}b")
 
 
 def calc_free_cash_flow(free_cash_flow_statement: dict, multiple: Decimal) -> Decimal:
@@ -49,12 +49,13 @@ def calc_free_cash_flow(free_cash_flow_statement: dict, multiple: Decimal) -> De
 
 if __name__ == "__main__":
     calculate_free_cash_flow_last_fiscal_year()
+
 ```
 Produces output
 ```
 
 operatingCashflow = $14.724b, capitalExpenditures = $7.158b 
-FCF for 2022-12-31 for TSLA was $7.566b
+FCF as of 2022-12-31 for TSLA was $7.566b
 
 Process finished with exit code 0
 ```
