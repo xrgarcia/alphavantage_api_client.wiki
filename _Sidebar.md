@@ -3,3 +3,4 @@
 * ## [Company](https://github.com/xrgarcia/alphavantage_api_client/wiki/Company-Details)
 * ## [Retry and Cache](https://github.com/xrgarcia/alphavantage_api_client/wiki/Retry-and-Cache-Explained)
 * ## [Direct Access to API](https://github.com/xrgarcia/alphavantage_api_client/wiki/Direct-Access-to-API)
+* ## [Calculating Free Cash Flow](https://github.com/xrgarcia/alphavantage_api_client/wiki/Calculating-Free-Cash-Flow)
